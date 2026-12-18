@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Designing for AI: document summaries — Christopher De Paola</title>
+  <meta name="description" content="Case study on request: designing Oodrive Work's first generative AI feature, a trustworthy document summary.">
+  <meta property="og:title" content="Designing for AI: document summaries — Christopher De Paola">
+  <meta property="og:image" content="https://christopher-de-paola.vercel.app/assets/img/saas/resume-ia-cover.jpg">
+  <meta property="og:description" content="Case study on request: designing Oodrive Work's first generative AI feature, a trustworthy document summary.">
+  <meta property="og:url" content="https://christopher-de-paola.vercel.app/en/projet-resume-ia/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://christopher-de-paola.vercel.app/en/projet-resume-ia/">
+  <link rel="alternate" hreflang="fr" href="https://christopher-de-paola.vercel.app/projet-resume-ia/">
+  <link rel="alternate" hreflang="en" href="https://christopher-de-paola.vercel.app/en/projet-resume-ia/">
+  <link rel="alternate" hreflang="x-default" href="https://christopher-de-paola.vercel.app/projet-resume-ia/">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script>
+    (function () {
+      var t;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Skip to content</a>
+
+  <header class="nav">
+    <div class="container nav__inner">
+      <a class="nav__brand" href="/en/">Christopher De Paola</a>
+      <div class="nav__end">
+        <div class="nav__actions" id="nav-actions">
+          <a class="nav__back" href="/en/#projets">← All projects</a>
+          <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            <span class="nav__label" aria-hidden="true">Dark mode</span>
+          </button>
+          <a class="nav__cta nav__cta--menu" href="https://www.linkedin.com/in/christopherdepaola-design/" target="_blank" rel="noopener">LinkedIn →</a>
+          <a class="nav__lang" href="/projet-resume-ia/" hreflang="fr" lang="fr"><span class="nav__short" aria-hidden="true">FR</span><span class="nav__label">Version française</span></a>
+        </div>
+        <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-actions" aria-label="Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="case-hero">
+      <div class="container">
+        <div class="case-hero__grid">
+          <div>
+            <span class="eyebrow eyebrow--line">Case study · 2026 · on request</span>
+            <h1 class="case-hero__title">Designing for AI <em>a document summary people can trust</em></h1>
+          </div>
+          <div>
+            <p class="case-hero__lead">Oodrive Work's first generative AI feature: summarizing a document. How to design an uncertain output for clients who want to stay in control of AI.</p>
+            <dl class="case-meta">
+              <div><dt>Product</dt><dd>Oodrive Work</dd></div>
+              <div><dt>Role</dt><dd>Discovery and design</dd></div>
+              <div><dt>Duration</dt><dd>Oct – Dec 2026</dd></div>
+              <div><dt>Status</dt><dd>In progress</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+      <div class="container" style="margin-top: 48px;">
+        <div class="case-cover"><img src="/assets/img/saas/resume-ia-cover.jpg" alt="Cover: designing for AI, full case study presented in interviews" width="1400" height="594"></div>
+      </div>
+    </section>
+
+    <article class="case-body">
+      <aside class="case-tldr" aria-label="At a glance">
+        <dl>
+          <div><dt>Problem</dt><dd>Turning an AI summary POC into a feature that demanding clients would agree to switch on.</dd></div>
+          <div><dt>My role</dt><dd>Test protocol and design hypotheses, 6 sessions with clients, prototypes coded with Claude, MVP prioritization.</dd></div>
+          <div><dt>Outcome</dt><dd>An MVP refocused on control and transparency, and a finding that shapes the rest of the AI roadmap.</dd></div>
+        </dl>
+      </aside>
+
+      <section class="case-section">
+        <span class="eyebrow">01 · The topic</span>
+        <h2 class="case-section__title">Designing for an uncertain output</h2>
+        <p>An AI-generated summary can be wrong, miss what matters, or change from one run to the next. For organizations that treat sovereignty as a prerequisite, the question isn't only "is the summary good?". It's also "can I trust it, and who controls it?".</p>
+      </section>
+
+      <section class="case-section">
+        <span class="eyebrow">02 · The questions to settle</span>
+        <h2 class="case-section__title">Trust, control, transparency</h2>
+        <ul class="bullets">
+          <li>Should we show the instruction given to the AI, and in what form?</li>
+          <li>How can users steer the output without opening the door to free-text prompts?</li>
+          <li>What should we show during the thirty or so seconds of generation?</li>
+          <li>How can every statement in the summary be checked against the document?</li>
+          <li>At what level should AI be switched on: the workspace, the person, the document?</li>
+        </ul>
+      </section>
+
+      <section class="case-section">
+        <span class="eyebrow">03 · Method</span>
+        <h2 class="case-section__title">Testing with clients, from POC to coded prototype</h2>
+        <p>Two rounds of testing with clients in Belgium and France, first on the R&amp;D proof of concept, then on a prototype I coded with Claude, faithful to the product's interface. Alongside, a survey on generative AI usage. Sessions were recorded, transcribed and analyzed in Dovetail: Claude helped me consolidate the quotes, while the verdicts and trade-offs stayed mine.</p>
+        <div class="results">
+          <div class="result"><p class="result__value">6</p><p class="result__unit">organizations</p><p class="result__label">Clients, met in sessions of about 50 minutes</p></div>
+          <div class="result"><p class="result__value">2</p><p class="result__unit">rounds</p><p class="result__label">Of testing: the POC, then the iterated prototype</p></div>
+          <div class="result"><p class="result__value">26</p><p class="result__unit">responses</p><p class="result__label">To the survey on AI usage</p></div>
+        </div>
+      </section>
+
+      <section class="case-section">
+        <span class="eyebrow">04 · What's next</span>
+        <h2 class="case-section__title">The full case study, in interviews</h2>
+        <p class="callout"><strong>Why it isn't online:</strong> the project is ongoing and touches on the product's AI strategy. In interviews, I present the full case study: the design decisions, the invalidated hypotheses, how testing changed the scope, and what I would do differently.</p>
+        <p style="margin-top:24px"><a class="btn" href="mailto:chris.depaola.toru@gmail.com?subject=AI%20case%20study%20presentation">Request the presentation</a></p>
+      </section>
+    </article>
+
+    <section class="others">
+      <div class="container">
+        <span class="eyebrow">More projects</span>
+        <div class="others__grid">
+          <a class="other" href="/en/projet-refonte-oodrive-sign/"><h3>Oodrive Sign redesign</h3><p>Simplifying an e-signature platform perceived as complex.</p></a>
+          <a class="other" href="/en/dotation-gift/"><h3>A new digital gift offer</h3><p>Securing a €33.1M switch to a 100% digital gift offer.</p></a>
+          <a class="other" href="/en/projet-myoodrivesign/"><h3>myOodriveSign</h3><p>A mobile app to sign documents in moments, on the go.</p></a>
+          <a class="other" href="/en/projet-design-system/"><h3>Design system overhaul</h3><p>Convincing product leadership to invest in a single design system without freezing the roadmap.</p></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="footer__brand">Christopher De Paola</span>
+      <p class="footer__quote">« If we want users to like our software we should design it to behave like a likeable person. » <span>—&nbsp;Alan&nbsp;Cooper</span></p>
+      <div class="footer__links">
+        <a href="/en/#projets">← All projects</a>
+        <a href="mailto:chris.depaola.toru@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/gallery.js" defer></script>
+  <script src="/assets/js/theme.js" defer></script>
+</body>
+</html>
