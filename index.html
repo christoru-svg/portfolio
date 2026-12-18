@@ -168,6 +168,12 @@ nav.top .wrap { display: flex; align-items: center; gap: 24px; height: 60px; }
 .chip { font: 500 11px/1 var(--mono); padding: 5px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
 .chip.ok { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 40%, transparent); }
 .chip.warn { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 40%, transparent); }
+.testimonial { margin: 0; padding: 22px 24px; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--r); background: var(--surface); }
+.testimonial p { margin: 0 0 12px; font: 400 22px/1.35 var(--display); color: var(--fg); }
+.testimonial blockquote { margin: 0; padding: 0; border: 0; }
+.testimonial footer { margin: 0; padding: 0; border: 0; font: 400 13px/1.4 var(--body); font-style: normal; color: var(--muted); }
+.testimonial footer b { color: var(--fg); font-weight: 600; }
+@media (max-width: 700px) { .testimonial p { font-size: 18px; } }
 .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .kpi { background: var(--surface-2); border-radius: var(--r); padding: 14px; display: grid; gap: 4px; min-width: 0; }
 .kpi .v { font: 500 24px/1.1 var(--mono); font-variant-numeric: tabular-nums; }
@@ -1110,6 +1116,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
       feed("workout-log", "ok", "passe en usage quotidien") + feed("pense-frigo", "warn", "en test avec les premiers utilisateurs") +
       feed("skill-audit", "", "testé sur Oodrive Meet") + feed("design-system", "warn", "fondations livrées dans Storybook") +
       "</div></div></div>" +
+      '<figure class="testimonial" aria-label="Témoignage"><blockquote><p>« Tu t’es emparé de l’IA pour faire évoluer le métier, pas seulement pour produire plus vite, et tu as élargi ton rôle vers la discovery et son influence au-delà de notre équipe. »</p></blockquote><footer><b>Jérôme Athier</b>, Mon manager chez Oodrive · entretien annuel 2026</footer></figure>' +
       '<div><div class="vh" style="margin-bottom:12px"><h4 style="margin:0;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">Projets à la une</h4></div><div class="grid">' + ["oodrive-sign", "myoodrivesign", "skill-audit"].map(function (id) { return card(byId[id]); }).join("") + "</div></div>";
   }
 
