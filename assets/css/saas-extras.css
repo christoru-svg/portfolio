@@ -115,7 +115,8 @@ html.a11y-focus .focus-exit { display: inline-flex; }
 
 /* Balade d'un chat sur les cartes projet */
 .grid.has-walker { position: relative; }
-.walker { position: absolute; z-index: 3; width: 34px; height: 34px; pointer-events: none; will-change: transform; }
+.walker { all: unset; position: absolute; z-index: 3; width: 34px; height: 34px; padding: 6px; margin: -6px; cursor: pointer; pointer-events: auto; will-change: transform; }
+.walker:hover svg { filter: drop-shadow(0 3px 4px rgb(0 0 0 / .25)) brightness(1.08); }
 .walker svg { width: 34px; height: 34px; filter: drop-shadow(0 3px 4px rgb(0 0 0 / .25)); }
 
 /* Article publié dans Notes */

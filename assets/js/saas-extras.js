@@ -146,6 +146,7 @@
     var already = found.indexOf(cat.id) > -1;
     if (!already) { found.push(cat.id); store("cats-found", found); }
     btn.classList.add("found");
+    document.querySelectorAll('.cat-hide[data-cat="' + cat.id + '"]').forEach(function (x) { x.classList.add("found"); });
     toast(catSvg(cat.kind) + "<span><b>" + (already ? T.again(cat.name, found.length) : T.found(cat.name, found.length)) + "</b><small>" + T.explain(found.length) + "</small></span>", 6000);
     if (found.length === 3) setTimeout(function () { secret.hidden = false; secret.querySelector("[data-secret=call]").focus(); }, 700);
   }
@@ -155,7 +156,7 @@
       var host = document.querySelector("#main " + cat.where);
       if (!host || host.querySelector(".cat-hide")) return;
       var b = document.createElement("button");
-      b.type = "button"; b.className = "cat-hide" + (found.indexOf(cat.id) > -1 ? " found" : "");
+      b.type = "button"; b.dataset.cat = cat.id; b.className = "cat-hide" + (found.indexOf(cat.id) > -1 ? " found" : "");
       b.setAttribute("aria-label", T.hiding); b.innerHTML = catSvg(cat.kind);
       b.addEventListener("click", function (e) { e.stopPropagation(); onCat(cat, b); });
       host.appendChild(b);
@@ -306,8 +307,29 @@
     var kinds = ["calico", "grey", "white"], kind = kinds[Math.floor(Math.random() * 3)];
     walking = true;
     grid.classList.add("has-walker");
-    var cat = document.createElement("span");
-    cat.className = "walker"; cat.setAttribute("aria-hidden", "true"); cat.innerHTML = catSvg(kind);
+    var who = CATS.filter(function (c) { return c.kind === kind; })[0];
+    var cat = document.createElement("button");
+    cat.type = "button"; cat.className = "walker"; cat.tabIndex = -1; cat.setAttribute("aria-hidden", "true"); cat.innerHTML = catSvg(kind);
+    var caught = false, cur = null;
+    function step(a) { cur = a; if (cat.matches(":hover")) a.playbackRate = 0.35; return a; }
+    cat.addEventListener("pointerenter", function () { if (cur && !caught) cur.playbackRate = 0.35; });
+    cat.addEventListener("pointerleave", function () { if (cur && !caught) cur.playbackRate = 1; });
+    cat.addEventListener("click", function (e) {
+      e.stopPropagation(); e.preventDefault();
+      if (caught) return;
+      caught = true;
+      cat.getAnimations().forEach(function (a) { try { a.commitStyles(); } catch (err) {} a.cancel(); });
+      var base = getComputedStyle(cat).transform;
+      if (!base || base === "none") base = "";
+      onCat(who, cat);
+      var jump = cat.animate([
+        { transform: base + " translateY(0)", opacity: 1 },
+        { transform: base + " translateY(-22px) rotate(-14deg) scale(1.15)", opacity: 1, offset: .35 },
+        { transform: base + " translateY(-6px) rotate(8deg)", opacity: 1, offset: .6 },
+        { transform: base + " translateY(-34px) scale(.6)", opacity: 0 }
+      ], { duration: 650, fill: "forwards", easing: "ease-out" });
+      jump.onfinish = function () { cat.remove(); grid.classList.remove("has-walker"); walking = false; schedule(); };
+    });
     var y = card.offsetTop - 30, x0 = card.offsetLeft - 10, xMid = card.offsetLeft + card.offsetWidth * 0.42, x1 = card.offsetLeft + card.offsetWidth - 26;
     cat.style.top = y + "px"; cat.style.left = "0px";
     grid.appendChild(cat);
@@ -316,17 +338,22 @@
       for (var i = 0; i <= steps; i++) { var t = i / steps; f.push({ transform: "translate(" + (a + (b - a) * t) + "px," + (i % 2 ? -3 : 0) + "px)" }); }
       return f;
     }
-    var inA = cat.animate([{ transform: "translate(" + x0 + "px, 18px)", opacity: 0 }, { transform: "translate(" + x0 + "px, 0)", opacity: 1 }], { duration: 350, fill: "forwards", easing: "ease-out" });
+    var inA = step(cat.animate([{ transform: "translate(" + x0 + "px, 18px)", opacity: 0 }, { transform: "translate(" + x0 + "px, 0)", opacity: 1 }], { duration: 350, fill: "forwards", easing: "ease-out" }));
     inA.onfinish = function () {
-      var w1 = cat.animate(frames(x0, xMid, 8), { duration: 1500, fill: "forwards", easing: "linear" });
+      if (caught) return;
+      var w1 = step(cat.animate(frames(x0, xMid, 8), { duration: 1500, fill: "forwards", easing: "linear" }));
       w1.onfinish = function () {
-        cat.animate([{ transform: "translate(" + xMid + "px,0)" }, { transform: "translate(" + xMid + "px,-10px) rotate(-12deg)" }, { transform: "translate(" + xMid + "px,0)" }], { duration: 420, fill: "forwards", easing: "ease-out" });
+        if (caught) return;
+        step(cat.animate([{ transform: "translate(" + xMid + "px,0)" }, { transform: "translate(" + xMid + "px,-10px) rotate(-12deg)" }, { transform: "translate(" + xMid + "px,0)" }], { duration: 420, fill: "forwards", easing: "ease-out" }));
         card.animate([{ transform: "none" }, { transform: "rotate(-2.2deg) translate(4px,2px)" }, { transform: "rotate(1.2deg) translate(-2px,0)" }, { transform: "rotate(-.6deg)" }, { transform: "none" }], { duration: 750, delay: 220, easing: "ease-out" });
         setTimeout(function () {
-          var w2 = cat.animate(frames(xMid, x1, 7), { duration: 1300, fill: "forwards", easing: "linear" });
+          if (caught) return;
+          var w2 = step(cat.animate(frames(xMid, x1, 7), { duration: 1300, fill: "forwards", easing: "linear" }));
           w2.onfinish = function () {
-            var out = cat.animate([{ transform: "translate(" + x1 + "px,0)", opacity: 1 }, { transform: "translate(" + x1 + "px,18px)", opacity: 0 }], { duration: 350, fill: "forwards", easing: "ease-in" });
-            out.onfinish = function () { cat.remove(); grid.classList.remove("has-walker"); walking = false; schedule(); };
+            if (caught) return;
+            var out = step(cat.animate([{ transform: "translate(" + x1 + "px,0)", opacity: 1 }, { transform: "translate(" + x1 + "px,18px)", opacity: 0 }], { duration: 350, fill: "forwards", easing: "ease-in" }));
+            out.onfinish = function () {
+              if (caught) return; cat.remove(); grid.classList.remove("has-walker"); walking = false; schedule(); };
           };
         }, 900);
       };
